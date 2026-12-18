@@ -15,6 +15,7 @@ export default async function handler(req, res) {
   } catch (e) {
     const status = e instanceof ChatError ? e.status : 500;
     if (status === 500) console.error("assistant:", e);
-    res.status(status).json({ error: status === 500 ? "The assistant couldn't answer just now. Try again in a minute." : e.message });
+    // the reason goes to the function log (Vercel → Logs) and, briefly, to the chat, so problems are easy to find
+    res.status(status).json({ error: status === 500 ? `The assistant couldn't answer just now (${String(e?.message ?? e).slice(0, 120)}). Try again in a minute.` : e.message });
   }
 }

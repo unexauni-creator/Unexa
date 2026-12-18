@@ -200,7 +200,7 @@ export async function answer({ supabase, user, messages }) {
   }
 
   // Gemini function calling: the model asks for tools, we run them and send the results back
-  if (!process.env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY is not set on the server");
+  if (!process.env.GEMINI_API_KEY) throw new ChatError(503, "The assistant isn't set up yet: GEMINI_API_KEY is missing on the server.");
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
   const config = {
     systemInstruction: `${SYSTEM}\nToday is ${today.toDateString()}.`,

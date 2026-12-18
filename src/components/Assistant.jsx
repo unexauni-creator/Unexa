@@ -5,11 +5,17 @@ import { mapSpecialty } from "../lib/mapSpecialty.js";
 import Mascot from "./Mascot.jsx";
 import Icon from "./Icon.jsx";
 import UniImage from "./UniImage.jsx";
+import FeedbackFlow from "./FeedbackFlow.jsx";
 import "../styles/assistant.css";
 
 // The Unexa assistant: our mascot in the corner opens a chat on the right. Answers come from
 // /api/chat (server/assistant.js), which reads only Unexa's own data from the schools' official sites.
 const NAME = "Unexa assistant";
+// MVP: the mascot collects feedback from real users. Switch to "chat" when the Gemini key is on the server.
+const MODE = "feedback";
+const FEEDBACK_KEY = "unexa_feedback_state"; // "given" | "dismissed": the invite bubble is shown only once
+const readFeedbackState = () => { try { return localStorage.getItem(FEEDBACK_KEY); } catch { return null; } };
+const writeFeedbackState = (v) => { try { localStorage.setItem(FEEDBACK_KEY, v); } catch { /* private mode */ } };
 const STARTERS = [
   "Which programmes fit my answers?",
   "Free tuition schools in Germany",
@@ -27,6 +33,13 @@ export default function Assistant({ onOpenProgramme }) {
   const [pulse, setPulse] = useState(0);
   const [cards, setCards] = useState({}); // programme id → mapped programme
   const listRef = useRef(null);
+  const [invite, setInvite] = useState(false);
+  // after a minute in the app, the mascot invites the student to give feedback (once)
+  useEffect(() => {
+    if (MODE !== "feedback" || readFeedbackState()) return;
+    const t = setTimeout(() => setInvite(true), 45000);
+    return () => clearTimeout(t);
+  }, []);
   const inputRef = useRef(null);
 
   useEffect(() => { try { sessionStorage.setItem(STORE, JSON.stringify(messages.slice(-30))); } catch { /* private mode */ } }, [messages]);
@@ -75,7 +88,13 @@ export default function Assistant({ onOpenProgramme }) {
 
   return (
     <>
-      <button type="button" className={`as-fab ${open ? "is-hidden" : ""}`} onClick={() => setOpen(true)} aria-label={`Ask the ${NAME}`}>
+      {invite && !open && (
+        <div className="as-invite" role="status">
+          <button type="button" className="as-invite-text" onClick={() => { setInvite(false); setOpen(true); }}>Got a minute? Tell us what you think of Unexa</button>
+          <button type="button" className="as-invite-close" aria-label="Not now" onClick={() => { setInvite(false); writeFeedbackState("dismissed"); }}><Icon name="cross" size={18} /></button>
+        </div>
+      )}
+      <button type="button" className={`as-fab ${open ? "is-hidden" : ""}`} onClick={() => { setInvite(false); setOpen(true); }} aria-label={MODE === "feedback" ? "Give feedback about Unexa" : `Ask the ${NAME}`}>
         <Mascot size={58} pulse={pulse} />
       </button>
 
@@ -85,15 +104,16 @@ export default function Assistant({ onOpenProgramme }) {
             <header className="as-head">
               <Mascot size={64} mood={busy ? "thinking" : "idle"} pulse={pulse} />
               <div className="as-head-text">
-                <div className="as-title">{NAME}</div>
-                <div className="as-sub">Answers from the schools' official websites</div>
+                <div className="as-title">{MODE === "feedback" ? "Help us improve Unexa" : NAME}</div>
+                <div className="as-sub">{MODE === "feedback" ? "1 minute · 5 quick questions" : "Answers from the schools' official websites"}</div>
               </div>
               <div className="as-head-actions">
-                {messages.length > 0 && <button type="button" className="as-link" onClick={() => setMessages([])}>New chat</button>}
+                {MODE === "chat" && messages.length > 0 && <button type="button" className="as-link" onClick={() => setMessages([])}>New chat</button>}
                 <button type="button" className="filter-close-btn" onClick={() => setOpen(false)} aria-label="Close"><Icon name="cross" size={22} /></button>
               </div>
             </header>
 
+            {MODE === "feedback" ? <FeedbackFlow onDone={() => writeFeedbackState("given")} /> : (<>
             <div className="as-list" ref={listRef}>
               {messages.length === 0 && (
                 <div className="as-empty">
@@ -133,6 +153,7 @@ export default function Assistant({ onOpenProgramme }) {
               />
               <button type="submit" className="as-send" disabled={!draft.trim() || busy} aria-label="Send"><Icon name="apply" size={26} /></button>
             </form>
+            </>)}
           </aside>
         </div>,
         document.body,

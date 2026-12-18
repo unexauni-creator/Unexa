@@ -55,3 +55,28 @@
   .as-panel { width: 100vw; }
 }
 @media (prefers-reduced-motion: reduce) { .as-typing i { animation: none; } }
+
+/* feedback mode */
+.as-turn { display: flex; flex-direction: column; gap: 10px; }
+.as-input-col { flex-direction: column; align-items: stretch; gap: 10px; }
+.as-input-row { display: flex; align-items: flex-end; gap: 8px; }
+.as-input-row textarea { flex: 1; resize: none; max-height: 140px; font: inherit; font-size: 14.5px; line-height: 1.45; color: #1f1813; padding: 11px 14px; border-radius: 16px; border: 1px solid rgba(43,31,24,0.12); background: #fff; outline: none; }
+.as-input-row textarea:focus { border-color: rgba(43,31,24,0.35); }
+.as-stars { display: flex; justify-content: space-between; gap: 6px; }
+.as-stars button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0; border: 1px solid rgba(43,31,24,0.1); border-radius: 14px; background: #fff; color: #6d6058; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.as-stars button:hover, .as-stars button:focus-visible { background: #2b1f18; color: #fff; }
+.as-stars:has(button:nth-child(5):hover) button, .as-stars:has(button:nth-child(4):hover) button:nth-child(-n+4), .as-stars:has(button:nth-child(3):hover) button:nth-child(-n+3), .as-stars:has(button:nth-child(2):hover) button:nth-child(-n+2) { color: #c9a15a; }
+.as-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.as-chips button { font: inherit; font-size: 13.5px; font-weight: 600; color: #2b1f18; background: #fff; border: 1px solid rgba(43,31,24,0.12); border-radius: 100px; padding: 8px 14px; cursor: pointer; }
+.as-chips button:hover { background: #f3efeb; }
+.as-skip { align-self: flex-start; border: none; background: none; font: inherit; font-size: 13px; font-weight: 700; color: #6d6058; cursor: pointer; padding: 4px 2px; }
+.as-skip:hover { color: #1f1813; text-decoration: underline; }
+.as-again { align-self: flex-start; margin-top: 2px; font: inherit; font-size: 13.5px; font-weight: 700; color: #2b1f18; background: #fff; border: 1px solid rgba(43,31,24,0.12); border-radius: 12px; padding: 8px 14px; cursor: pointer; }
+
+/* the mascot's invite bubble */
+.as-invite { position: fixed; right: 108px; bottom: 40px; z-index: 140; display: flex; align-items: center; gap: 4px; max-width: 280px; padding: 6px 6px 6px 14px; border-radius: 16px 16px 4px 16px; background: #2b1f18; color: #fff; box-shadow: 0 12px 30px rgba(43,31,24,0.25); animation: asIn 0.35s cubic-bezier(.22,1,.36,1); }
+.as-invite-text { border: none; background: none; color: #fff; font: inherit; font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700; line-height: 1.35; text-align: left; cursor: pointer; padding: 4px 0; }
+.as-invite-close { flex-shrink: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: none; border-radius: 10px; background: rgba(255,255,255,0.12); color: #fff; cursor: pointer; }
+@keyframes asIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 768px) { .as-invite { right: 88px; bottom: 22px; max-width: 220px; } }
+@media (prefers-reduced-motion: reduce) { .as-invite { animation: none; } }
