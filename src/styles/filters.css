@@ -10,7 +10,7 @@
 .filter-section-header { width: 100%; display: flex; align-items: center; justify-content: space-between; background: none; border: none; cursor: pointer; padding: 14px 0; text-align: left; }
 .filter-group-title { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 15px; color: rgba(43,31,24,0.96); display: flex; align-items: center; gap: 8px; }
 .filter-section-badge { background: #AC8876; color: white; border-radius: 100px; font-size: 11px; font-weight: 700; padding: 1px 7px; font-family: 'Nunito', sans-serif; }
-.filter-section-arrow { font-size: 20px; color: #9e8f86; transition: transform 0.2s; display: inline-block; transform: rotate(90deg); }
+.filter-section-arrow { font-size: 20px; color: #76685d; transition: transform 0.2s; display: inline-block; transform: rotate(90deg); }
 .filter-section-arrow.open { transform: rotate(-90deg); }
 .filter-section-body { padding-bottom: 8px; }
 .filter-check-item { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; cursor: pointer; transition: opacity 0.15s; }
@@ -21,9 +21,9 @@
 .filter-tick-icon { width: 16px; height: 16px; filter: brightness(0) invert(1); }
 .filter-price-inputs { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
 .filter-price-box { flex: 1; display: flex; align-items: center; gap: 6px; background: #ffffff; border-radius: 12px; padding: 10px 14px; border: 1.5px solid #e8e2da; }
-.filter-price-currency { font-family: 'Nunito', sans-serif; font-size: 15px; color: #9e8f86; flex-shrink: 0; }
+.filter-price-currency { font-family: 'Nunito', sans-serif; font-size: 15px; color: #76685d; flex-shrink: 0; }
 .filter-price-input { background: none; border: none; outline: none; font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 600; color: rgba(43,31,24,0.96); width: 100%; }
-.filter-price-sep { font-family: 'Nunito', sans-serif; font-size: 15px; color: #9e8f86; flex-shrink: 0; }
+.filter-price-sep { font-family: 'Nunito', sans-serif; font-size: 15px; color: #76685d; flex-shrink: 0; }
 .filter-slider-wrap { position: relative; height: 28px; display: flex; align-items: center; }
 .filter-slider-track { position: absolute; left: 0; right: 0; height: 4px; background: #e8e2da; border-radius: 2px; }
 .filter-slider-range { position: absolute; height: 4px; background: #AC8876; border-radius: 2px; }
@@ -39,7 +39,7 @@
 .filter-badge { position: absolute; top: -4px; right: -4px; width: 18px; height: 18px; background: #e53935; color: white; border-radius: 50%; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; font-family: 'Nunito', sans-serif; }
 .filter-tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; margin-bottom: 8px; align-items: center; }
 .filter-tag { display: flex; align-items: center; gap: 6px; padding: 7px 10px 7px 14px; background: #ffffff; color: #4a3f38; border-radius: 100px; font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 600; border: none; }
-.filter-tag-remove { background: none; border: none; cursor: pointer; color: #9e8f86; font-size: 11px; padding: 0; display: flex; align-items: center; line-height: 1; transition: color 0.15s; }
+.filter-tag-remove { background: none; border: none; cursor: pointer; color: #76685d; font-size: 11px; padding: 0; display: flex; align-items: center; line-height: 1; transition: color 0.15s; }
 .filter-tag-remove:hover { color: #4a3f38; }
 .filter-clear-all-btn { font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700; color: #634F44; background: none; border: none; cursor: pointer; padding: 7px 4px; text-decoration: underline; text-underline-offset: 2px; transition: opacity 0.18s; }
 .filter-clear-all-btn:hover { opacity: 0.7; }
@@ -53,7 +53,7 @@
 /* counts next to each option, so a choice that leads to nothing is visible before you make it */
 .filter-check-count { margin-left: 8px; font-size: 13px; color: #b0a399; font-weight: 600; }
 .filter-check-item.is-empty { opacity: 0.45; }
-.filter-note { font-family: 'Nunito', sans-serif; font-size: 13px; line-height: 1.45; color: #8a7c70; margin: 0 0 12px; }
+.filter-note { font-family: 'Nunito', sans-serif; font-size: 13px; line-height: 1.45; color: #6d6058; margin: 0 0 12px; }
 .filter-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .filter-preset { font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700; color: #4a3f38; background: #f5f1ec; border: 1.5px solid transparent; border-radius: 100px; padding: 7px 13px; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
 .filter-preset:hover { background: #ece5dd; }
@@ -66,13 +66,13 @@
 .filter-save-btn:disabled { background: #c9bdb4; cursor: not-allowed; }
 
 /* "Your answers": calm, mostly neutral; a chosen answer gets a dark outline and a tick */
-.answers-lead { font-family: 'Nunito', sans-serif; font-size: 13.5px; color: #8a7c70; margin-top: 4px; }
+.answers-lead { font-family: 'Nunito', sans-serif; font-size: 13.5px; color: #6d6058; margin-top: 4px; }
 .answers-group { padding: 18px 0; border-bottom: 1px solid #f3eee8; }
 .answers-group:first-child { padding-top: 4px; }
 .answers-group:last-child { border-bottom: none; }
 .answers-q { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 700; color: #2b1f18; }
-.answers-q em { font-style: normal; font-size: 12px; font-weight: 700; color: #8a7c70; white-space: nowrap; }
-.answers-sub { font-family: 'Nunito', sans-serif; font-size: 13px; color: #9e8f86; margin: 2px 0 12px; }
+.answers-q em { font-style: normal; font-size: 12px; font-weight: 700; color: #6d6058; white-space: nowrap; }
+.answers-sub { font-family: 'Nunito', sans-serif; font-size: 13px; color: #76685d; margin: 2px 0 12px; }
 .answers-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .answers-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-family: 'Nunito', sans-serif; font-size: 13.5px; font-weight: 600; color: #4a3f38; background: #f6f3f0; border: 1.5px solid transparent; border-radius: 12px; padding: 7px 13px; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
 .answers-chip:hover { background: #efe9e3; }

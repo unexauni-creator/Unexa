@@ -1,6 +1,7 @@
 import { getInitials } from "../lib/initials.js";
 import "../styles/campus.css";
 import "../styles/student-life.css";
+import Icon from "./Icon.jsx";
 
 // Teachers of one school, collected by the Unexa agent from its official website (universities.faculty):
 // how teaching works, studios and workshops, and teachers named on the site with a link to their page.
@@ -50,7 +51,7 @@ export default function TeachersSection({ onBack, uni }) {
       <header className="sl-page-header">
         <div className="sl-top-row">
           <button className="sl-back-icon-btn" onClick={onBack} aria-label="Go back">
-            <img src="/arrow-left.svg" alt="" className="sl-back-icon" />
+            <Icon name="chevron-left" size={24} className="sl-back-icon" />
           </button>
           <div className="sl-heading">
             <div className="sl-heading-title">Teachers</div>

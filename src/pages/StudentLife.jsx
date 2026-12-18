@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import Icon from "../components/Icon.jsx";
 
 // Student life of one school as a photo gallery of student ACTIVITIES, collected by the Unexa agent
 // from the school's official website (universities.student_life). Housing lives on the Dorm page,
@@ -14,17 +15,10 @@ const CATEGORY = {
   trips: "Trips",
 };
 
+// one icon per kind of activity, from the Unexa icon set
+const CATEGORY_ICON = { clubs: "community", sports: "trophy", exhibitions: "exhibition", workshops: "palette", community: "community", trips: "location", events: "event" };
 function CategoryIcon({ category, size = 28 }) {
-  const p = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" };
-  switch (category) {
-    case "clubs": return <svg {...p}><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15 14.2c3 .2 5 2 5 4.8" /></svg>;
-    case "sports": return <svg {...p}><circle cx="12" cy="12" r="8" /><path d="M4.5 9.5c3 1 5 3.5 5.5 10.3M19.5 14.5c-3-1-5-3.5-5.5-10.3" /></svg>;
-    case "exhibitions": return <svg {...p}><rect x="4" y="4" width="16" height="12" rx="1.5" /><path d="M4 13l4-4 4 4 3-3 5 5M9 20h6M12 16v4" /></svg>;
-    case "workshops": return <svg {...p}><path d="M14 4l6 6-9 9H5v-6z" /><path d="M12 6l6 6" /></svg>;
-    case "community": return <svg {...p}><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>;
-    case "trips": return <svg {...p}><path d="M3 12l18-8-8 18-2-8z" /></svg>;
-    default: return <svg {...p}><path d="M5 20V5l8-1 6 3-6 3-8 1" /><path d="M5 20h4" /></svg>;
-  }
+  return <Icon name={CATEGORY_ICON[category] ?? "event"} size={Math.round(size * 1.3)} />;
 }
 
 const imagesOf = (s) => (s.images?.length ? s.images : s.image ? [s.image] : []);
@@ -97,7 +91,7 @@ export default function StudentLife({ onBack, uni }) {
       <header className="sl-page-header">
         <div className="sl-top-row">
           <button className="sl-back-icon-btn" onClick={onBack} aria-label="Go back">
-            <img src="/arrow-left.svg" alt="" className="sl-back-icon" />
+            <Icon name="chevron-left" size={24} className="sl-back-icon" />
           </button>
           <div className="sl-heading">
             <div className="sl-heading-title">Student Life</div>

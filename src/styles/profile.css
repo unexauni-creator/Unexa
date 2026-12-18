@@ -173,7 +173,7 @@
 .profile-empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 48px 20px; }
 .profile-empty-icon { width: 48px; height: 48px; color: #AC8876; margin-bottom: 16px; }
 .profile-empty-title { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 16px; color: #4a3f38; margin-bottom: 6px; }
-.profile-empty-desc { font-family: 'Nunito', sans-serif; font-size: 14px; color: #9e8f86; max-width: 360px; line-height: 1.6; }
+.profile-empty-desc { font-family: 'Nunito', sans-serif; font-size: 14px; color: #76685d; max-width: 360px; line-height: 1.6; }
 
 /* ══════════════════════════════════════════════════════════════════
    Settings — restructured to match UniversityDetail.jsx exactly:
@@ -333,7 +333,7 @@
 
 .settings-field-label-block { min-width: 0; }
 .settings-field-label { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 14px; color: rgba(43,31,24,0.9); margin-bottom: 3px; }
-.settings-field-hint { font-family: 'Nunito', sans-serif; font-size: 12px; color: #9e8f86; line-height: 1.5; }
+.settings-field-hint { font-family: 'Nunito', sans-serif; font-size: 12px; color: #76685d; line-height: 1.5; }
 
 .settings-input {
   width: 100%;
@@ -512,7 +512,7 @@
   .settings-account-row { flex-direction: column; align-items: flex-start; gap: 12px; }
 }
 .settings-save-error { font-family: 'Nunito', sans-serif; font-size: 14px; color: #b2452a; margin: 0 0 12px; }
-.settings-input[readonly] { color: #8a7c70; cursor: default; }
+.settings-input[readonly] { color: #6d6058; cursor: default; }
 
 /* One button size across Profile and Settings, the same as the rest of the app */
 .settings-page .filter-clear-btn,
@@ -539,7 +539,7 @@
 .profile-answers-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.9); background: rgba(255,255,255,0.7); box-shadow: 0 1px 2px rgba(43,31,24,0.05); font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700; color: #2b1f18; cursor: pointer; transition: background 0.15s; }
 .profile-answers-btn:hover { background: #fff; }
 .profile-answers-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.profile-answers-count { font-size: 12px; font-weight: 700; color: #8a7c70; background: #f3eee8; border-radius: 100px; padding: 1px 8px; }
+.profile-answers-count { font-size: 12px; font-weight: 700; color: #6d6058; background: #f3eee8; border-radius: 100px; padding: 1px 8px; }
 .profile-btns { margin-top: 16px; }
 .profile-btns .profile-settings-btn { margin: 0; }
 .profile-page .profile-btns .profile-settings-btn { margin: 0; }

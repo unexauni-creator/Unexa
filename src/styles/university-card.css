@@ -43,3 +43,10 @@
 @media (min-width: 769px) and (max-width: 1024px) {
   .uni-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* where · €/yr · apply by: the facts a student decides by, on the glass plate */
+.uni-card-facts { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 8px; }
+.uni-card-facts span { font-family: 'Nunito', sans-serif; font-size: 12.5px; font-weight: 700; color: #fff; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.22); border-radius: 100px; padding: 2px 9px; white-space: nowrap; }
+.uni-card-facts span.is-soon { background: rgba(178,69,42,0.85); border-color: transparent; }
+/* bookmark: a full 44px touch target, the icon stays the same size */
+.uni-card-save { width: 44px; height: 44px; margin: -6px -8px -6px 0; border-radius: 12px; }

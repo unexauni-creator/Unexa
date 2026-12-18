@@ -6,6 +6,7 @@ import UniImage from "../components/UniImage.jsx";
 import { getInitials } from "../lib/initials.js";
 import { loadPrefs, savePrefs } from "../lib/notifications.js";
 import { STEPS } from "../lib/onboardingSteps.js";
+import Icon from "../components/Icon.jsx";
 
 const SETTINGS_SECTIONS = [
   { id: "profile", label: "Edit profile" },
@@ -78,7 +79,7 @@ function ProfileAnswers() {
   return (
     <>
       <button className="profile-answers-btn" onClick={() => { setStatus(null); setDraft(saved ?? emptyDraft(null)); }}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></svg>
+        <Icon name="edit" size={22} />
         Your answers
         {saved && <span className="profile-answers-count">{count}/{STEPS.length}</span>}
       </button>
@@ -109,7 +110,7 @@ function ProfileAnswers() {
                         const on = st.type === "multi" ? (v ?? []).includes(o) : v === o;
                         return (
                           <button key={o} type="button" className={`answers-chip ${on ? "is-on" : ""}`} aria-pressed={on} onClick={() => pick(st, o)}>
-                            {on && <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>}
+                            {on && <Icon name="check" size={22} />}
                             {o}
                           </button>
                         );
@@ -220,7 +221,7 @@ function SettingsPage({ onClose, avatarUrl, onAvatarChange, coverUrl, onCoverCha
       {/* ── Header row: back button + tabs. OUTSIDE the scrollable card, same as UniversityDetail ── */}
       <div className="settings-header-row">
         <button className="settings-back-btn" onClick={onClose} aria-label="Back">
-          <img src="/arrow-left.svg" alt="" className="settings-back-icon" />
+          <Icon name="chevron-left" size={24} className="settings-back-icon" />
         </button>
 
         <div className="settings-tabs">
@@ -245,10 +246,7 @@ function SettingsPage({ onClose, avatarUrl, onAvatarChange, coverUrl, onCoverCha
               <div className={`settings-banner ${!coverUrl ? "settings-banner-empty" : ""}`} onClick={() => bannerInputRef.current?.click()}>
                 {coverUrl && <img src={coverUrl} alt="Cover" className="settings-banner-img" />}
                 <div className="settings-banner-action">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 20h9" />
-                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z" />
-                  </svg>
+                  <Icon name="edit" size={22} />
                   {coverUrl ? "Change banner" : "Add banner"}
                 </div>
                 <input
@@ -382,11 +380,7 @@ function SettingsPage({ onClose, avatarUrl, onAvatarChange, coverUrl, onCoverCha
                       <div className="settings-field-hint">Sign out of Unexa on this device</div>
                     </div>
                     <button className="settings-nav-logout" onClick={onLogout}>
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                        <polyline points="16 17 21 12 16 7" />
-                        <line x1="21" y1="12" x2="9" y2="12" />
-                      </svg>
+                      <Icon name="log-out" size={22} />
                       Log out
                     </button>
                   </div>
@@ -397,10 +391,7 @@ function SettingsPage({ onClose, avatarUrl, onAvatarChange, coverUrl, onCoverCha
                       <div className="settings-field-hint">Permanently delete your account and all your data. This can't be undone.</div>
                     </div>
                     <button className="settings-delete-btn" onClick={() => setShowDeleteConfirm(true)}>
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <polyline points="3 6 5 6 21 6" />
-                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                      </svg>
+                      <Icon name="delete" size={22} />
                       Delete account
                     </button>
                   </div>
@@ -490,18 +481,12 @@ export default function Profile({
 
         <div className="profile-cover-actions">
           <button className="profile-photo-action-btn" onClick={() => coverInputRef.current?.click()}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 20h9" />
-              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z" />
-            </svg>
+            <Icon name="edit" size={23} />
             {coverUrl ? "Change cover" : "Add cover photo"}
           </button>
           {coverUrl && (
             <button className="profile-photo-action-btn profile-photo-action-remove" onClick={() => onCoverChange(null)}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="3 6 5 6 21 6" />
-                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-              </svg>
+              <Icon name="delete" size={23} />
               Remove
             </button>
           )}
@@ -531,10 +516,7 @@ export default function Profile({
                 onClick={() => avatarInputRef.current?.click()}
                 aria-label="Change photo"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 20h9" />
-                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z" />
-                </svg>
+                <Icon name="edit" size={20} />
               </button>
               {avatarUrl && (
                 <button
@@ -542,10 +524,7 @@ export default function Profile({
                   onClick={() => onAvatarChange(null)}
                   aria-label="Remove photo"
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="3 6 5 6 21 6" />
-                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                  </svg>
+                  <Icon name="delete" size={20} />
                 </button>
               )}
             </div>
@@ -568,10 +547,7 @@ export default function Profile({
         <ProfileAnswers />
         <button className="profile-settings-btn" onClick={() => setShowSettings(true)}>
           Settings
-          <svg className="profile-settings-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-          </svg>
+          <Icon name="settings" size={23} className="profile-settings-icon" />
         </button>
         </div>
       </div>
@@ -605,9 +581,7 @@ export default function Profile({
                     onClick={e => { e.stopPropagation(); onToggleSave?.(uni); }}
                     aria-label="Remove from saved"
                   >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="2">
-                      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-                    </svg>
+                    <Icon name="save-fill" size={23} />
                   </button>
                 </div>
               </div>
@@ -615,9 +589,7 @@ export default function Profile({
           </div>
         ) : (
           <div className="profile-empty">
-            <svg className="profile-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-            </svg>
+            <Icon name="save" size={22} className="profile-empty-icon" />
             <div className="profile-empty-title">No saved universities yet</div>
             <div className="profile-empty-desc">Tap the bookmark icon on any university card on Home to save it here.</div>
             <button className="detail-btn-primary" style={{ marginTop: 16 }} onClick={() => navigate("/app")}>Browse universities</button>

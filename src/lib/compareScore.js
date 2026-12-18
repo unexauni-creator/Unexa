@@ -10,6 +10,8 @@ const CUR_BY_COUNTRY = { "United Kingdom": "£", "United States": "$", Canada: "
 export function yearlyTuitionEur(p) {
   const text = String(p.tuition ?? "");
   if (/\b(free|no tuition|tuition-free|no fees)\b/i.test(text)) return 0;
+  // an entrance / application fee is not tuition: better no number than a wrong one
+  if (/(competition|application|entrance|registration|admission) fee/i.test(text) && !/tuition|per year|\/ ?year|annual/i.test(text)) return null;
   const m = text.match(/(C\$|[€$£₴₩¥]|zł|EUR|USD|GBP|CAD|PLN|UAH|KRW|JPY|CNY|RMB|CHF)?\s?(\d[\d,.\s]*\d|\d)\s?(C\$|[€$£₴₩¥]|zł|EUR|USD|GBP|CAD|PLN|UAH|KRW|JPY|CNY|RMB|CHF)?/i);
   let value = m ? Number(m[2].replace(/[\s,]/g, "").replace(/\.(?=\d{3}\b)/g, "")) : null;
   let cur = m ? (m[1] || m[3]) : null;

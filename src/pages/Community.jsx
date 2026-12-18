@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getInitials } from "../lib/initials.js";
 import { addPost, deletePost, joinGroup, leaveGroup, loadGroups, loadMyGroupIds, loadPosts } from "../lib/communityStore.js";
+import Icon from "../components/Icon.jsx";
 
 const REFRESH_MS = 15000; // a group's feed refreshes itself while it is open
 
@@ -222,7 +223,7 @@ export default function Community({ currentUser, avatarUrl, legacyJoinedIds = []
         <div className="community-search-row">
           <div className="home-search">
             <input type="text" placeholder="Search groups…" className="home-search-input" value={search} onChange={(e) => setSearch(e.target.value)} />
-            <img src="/search-normal.svg" alt="" className="home-search-icon-svg" />
+            <Icon name="search" size={24} className="home-search-icon-svg" />
           </div>
         </div>
       )}

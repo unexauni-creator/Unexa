@@ -4,6 +4,7 @@ import UniImage from "../components/UniImage.jsx";
 import { STAGES, buildPlan, daysBetween, fmt, fromIso, newId, seedTasks, withProgramTasks } from "../lib/roadmap.js";
 import { loadRoadmap, saveProgress, saveStartYear } from "../lib/roadmapStore.js";
 import "../styles/roadmap-plan.css";
+import UIcon from "../components/Icon.jsx";
 
 // Roadmap: a Notion-like page. A few properties on top, then the student's own to-do list
 // (seeded from the application plan), shown as a list grouped by stage or as a board by status.
@@ -23,7 +24,7 @@ function dueTone(date, today, done) {
 function Check({ checked, onChange, label }) {
   return (
     <button type="button" className={`rm-check ${checked ? "is-on" : ""}`} onClick={onChange} aria-pressed={checked} aria-label={label}>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>
+      <UIcon name="check" size={22} />
     </button>
   );
 }
@@ -67,7 +68,7 @@ function Dropdown({ value, options, onChange, className = "", label }) {
           {opts.map((o) => (
             <button key={o.value} type="button" role="option" aria-selected={o.value === value} className={`rm-dd-opt ${o.value === value ? "is-on" : ""}`} onClick={() => { onChange(o.value); setOpen(false); }}>
               <span>{o.label}</span>
-              {o.value === value && <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>}
+              {o.value === value && <UIcon name="check" size={22} />}
             </button>
           ))}
         </div>
@@ -103,20 +104,10 @@ const PATH_D = PATH_POINTS.reduce((d, [x, y], i) => {
 const STATUS_OPTIONS = STATUSES.map((s) => ({ value: s.id, label: s.label }));
 const STAGE_OPTIONS = STAGES.map((s) => ({ value: s.id, label: s.label }));
 
-// thin line icons, the same weight as the sidebar icons, instead of emoji
-const ICON_PATHS = {
-  research: <><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></>,
-  portfolio: <><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.1 0 1.6-.7 1.6-1.5 0-1.2-1-1.4-1-2.5 0-.9.7-1.5 1.6-1.5h2.1a3.2 3.2 0 0 0 3.2-3.2C19.5 7 16.2 3.5 12 3.5z" /><circle cx="7.8" cy="11" r="1" /><circle cx="10.5" cy="7.6" r="1" /><circle cx="14.8" cy="8" r="1" /></>,
-  tests: <><path d="M7 3.5h7l4 4v13H7z" /><path d="M14 3.5v4h4" /><path d="M9.8 13.5l1.8 1.8 3.4-3.6" /></>,
-  apply: <><path d="M20.5 3.5L3.5 10.6l6.8 2.6 2.6 6.8z" /><path d="M10.3 13.2l4.4-4.4" /></>,
-  visa: <><rect x="5.5" y="3.5" width="13" height="17" rx="2" /><circle cx="12" cy="10.5" r="3" /><path d="M9 16.5h6" /></>,
-  start: <><path d="M2.5 9.5L12 5l9.5 4.5L12 14z" /><path d="M6.5 11.5v4.2c1.4 1.3 3.4 2 5.5 2s4.1-.7 5.5-2v-4.2" /><path d="M21.5 9.5v5" /></>,
-  calendar: <><rect x="4" y="5.5" width="16" height="15" rx="2.5" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></>,
-  flag: <><path d="M5.5 21V4" /><path d="M5.5 4.5h11l-2 4 2 4h-11" /></>,
-  info: <><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 8h.01" /></>,
-};
+// stage and widget icons from the Unexa icon set
+const ICON_NAMES = { research: "search", portfolio: "palette", tests: "test", apply: "apply", visa: "visa", start: "hat", calendar: "calendar", flag: "flag", info: "for-you" };
 function Icon({ name, className = "" }) {
-  return <svg className={`rm-icon ${className}`} viewBox="0 0 24 24" aria-hidden="true">{ICON_PATHS[name]}</svg>;
+  return <UIcon name={ICON_NAMES[name] ?? name} size={24} className={`rm-icon ${className}`} />;
 }
 
 // A small calendar in the app's style instead of the browser's date picker.
@@ -163,11 +154,11 @@ function DateChip({ value, onChange, tone }) {
         <div className={`rm-cal-pop ${up ? "is-up" : ""}`} role="dialog" aria-label="Choose a date">
           <div className="rm-cal-head">
             <button type="button" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))} aria-label="Previous month">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+              <UIcon name="chevron-left" size={22} />
             </button>
             <span>{month.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</span>
             <button type="button" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))} aria-label="Next month">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+              <UIcon name="chevron-right" size={22} />
             </button>
           </div>
           <div className="rm-cal-grid">
@@ -344,7 +335,7 @@ export default function CareerRoadmap({ savedUniversities = [], currentUser }) {
         <Dropdown className={`rm-dd-status is-${t.status ?? "todo"}`} label="Status" value={t.status ?? "todo"} options={STATUS_OPTIONS} onChange={(v) => update(t.id, { status: v })} />
         <DateChip value={t.date} onChange={(v) => update(t.id, { date: v })} tone={dueTone(fromIso(t.date), today, done)} />
         <button className="rm-row-del" onClick={() => remove(t.id)} aria-label="Delete task" title="Delete">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+          <UIcon name="cross" size={20} />
         </button>
       </div>
     );
@@ -390,7 +381,7 @@ export default function CareerRoadmap({ savedUniversities = [], currentUser }) {
                     <div key={s2.id} className="rm-path-stop" style={{ left: `${x / 10}%`, top: `${y / 2}%` }}>
                       <button type="button" aria-current={active ? "step" : undefined} aria-label={`Step ${n + 1}: ${s2.label}, ${d} of ${its.length} done`} title={`${n + 1}. ${s2.label} · ${d}/${its.length} done`}
                         className={`rm-path-dot ${active ? "is-active" : ""} ${complete ? "is-complete" : ""}`} onClick={() => openStep(s2.id)}>
-                        {complete ? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" /></svg> : <span>{n + 1}</span>}
+                        {complete ? <UIcon name="check" size={20} /> : <span>{n + 1}</span>}
                       </button>
                     </div>
                   );
@@ -506,7 +497,7 @@ export default function CareerRoadmap({ savedUniversities = [], currentUser }) {
                         {STAGES.indexOf(st) < STAGES.length - 1 && (
                           <button type="button" className="rm-next-step" onClick={() => openStep(STAGES[STAGES.indexOf(st) + 1].id)}>
                             Next: {STAGES[STAGES.indexOf(st) + 1].label}
-                            <svg className="rm-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                            <UIcon name="chevron-right" size={22} className="rm-icon" />
                           </button>
                         )}
                       </div>
@@ -580,7 +571,7 @@ export default function CareerRoadmap({ savedUniversities = [], currentUser }) {
                               <Dropdown className={`rm-dd-status is-${t.status ?? "todo"}`} label="Status" value={t.status ?? "todo"} options={STATUS_OPTIONS} onChange={(v) => update(t.id, { status: v })} />
                               <DateChip value={t.date} onChange={(v) => update(t.id, { date: v })} tone={dueTone(fromIso(t.date), today, t.status === "done")} />
                               <button className="rm-row-del" onClick={() => remove(t.id)} aria-label="Delete task" title="Delete">
-                                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+                                <UIcon name="cross" size={20} />
                               </button>
                             </div>
                           </div>

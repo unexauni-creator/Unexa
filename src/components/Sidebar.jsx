@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
+import Icon from "./Icon.jsx";
 
 const navItems = [
-  { path: "/app", label: "Home", icon: "/home.svg" },
-  { path: "/app/dashboard", label: "Dashboard", icon: "/chart.svg" },
-  { path: "/app/career-roadmap", label: "Roadmap", icon: "/medal-star.svg" },
-  { path: "/app/community", label: "Community", icon: "/messages.svg" },
+  { path: "/app", label: "Home", icon: "home" },
+  { path: "/app/dashboard", label: "Dashboard", icon: "dashboard" },
+  { path: "/app/career-roadmap", label: "Roadmap", icon: "roadmap" },
+  { path: "/app/community", label: "Community", icon: "community" },
 ];
 
 export default function Sidebar({ avatarUrl, userInitials = "U", userName = "" }) {
@@ -23,7 +24,7 @@ export default function Sidebar({ avatarUrl, userInitials = "U", userName = "" }
               end={item.path === "/app"}
               className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
             >
-              <img src={item.icon} alt="" className="nav-icon" />
+              <Icon name={item.icon} size={24} className="nav-icon" />
               <span>{item.label}</span>
             </NavLink>
           ))}
@@ -54,7 +55,7 @@ export default function Sidebar({ avatarUrl, userInitials = "U", userName = "" }
               className={({ isActive }) => `mobile-nav-item ${isActive ? "active" : ""}`}
               onClick={() => setMenuOpen(false)}
             >
-              <img src={item.icon} alt="" className="nav-icon" />
+              <Icon name={item.icon} size={24} className="nav-icon" />
               <span>{item.label}</span>
             </NavLink>
           ))}

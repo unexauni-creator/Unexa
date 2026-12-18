@@ -6,7 +6,7 @@ import UniImage from "../components/UniImage.jsx";
 import { searchPrograms, buildSuggestions, highlight } from "../lib/search.js";
 import { buildNotifications, loadGone, loadPrefs, loadRead, saveGone, saveRead, timeAgo } from "../lib/notifications.js";
 import { hasPreferences, matchScores } from "../lib/recommendations.js";
-
+import Icon from "../components/Icon.jsx";
 const DEGREES = ["Bachelor", "Master", "Foundation Year", "Short Course", "Summer School", "Online Course"];
 const LANGUAGES = ["French", "English", "French/English", "German", "Spanish", "Italian", "Polish", "Ukrainian", "Korean", "Japanese", "Chinese"];
 const FORMATS = ["On Campus", "Hybrid", "Online"];
@@ -49,7 +49,7 @@ function CheckItem({ label, checked, onChange, count }) {
     <div className={`filter-check-item ${count === 0 && !checked ? "is-empty" : ""}`} onClick={onChange}>
       <span className="filter-check-label">{label}{count != null && <span className="filter-check-count">{count}</span>}</span>
       <div className={`filter-checkbox ${checked ? "checked" : ""}`}>
-        {checked && <img src="/tick-square.svg" alt="" className="filter-tick-icon" />}
+        {checked && <Icon name="check" size={18} className="filter-tick-icon" />}
       </div>
     </div>
   );
@@ -106,13 +106,7 @@ function FilterOptionList({ options, selected, onToggle, counts = {} }) {
           }}
         >
           {expanded ? "Show less" : `Show ${hiddenCount} more`}
-          <svg
-            width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"
-            style={{ transform: expanded ? "rotate(180deg)" : "none", transition: "transform 0.18s" }}
-          >
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
+          <Icon name="chevron-right" size={20} style={{ transform: expanded ? "rotate(-90deg)" : "rotate(90deg)", transition: "transform 0.18s" }} />
         </button>
       )}
     </>
@@ -271,7 +265,7 @@ function NotificationPanel({ notifications, readIds, onRead, onReadAll, onDelete
         <div className="filter-body notif-body">
           {notifications.length === 0 ? (
             <div className="notif-empty">
-              <div style={{ fontSize: 36, marginBottom: 12 }}>🔔</div>
+              <div style={{ marginBottom: 8, color: "#6d6058" }}><Icon name="notification" size={48} /></div>
               <div style={{ fontFamily: "Nunito", fontWeight: 600, color: "#4a3f38" }}>You're all caught up</div>
               <div className="notif-desc" style={{ marginTop: 6 }}>Save programs to get deadline reminders.</div>
             </div>
@@ -291,7 +285,7 @@ function NotificationPanel({ notifications, readIds, onRead, onReadAll, onDelete
                 </div>
                 {unread && <div className="notif-dot" />}
                 <button className="notif-delete" onClick={e => { e.stopPropagation(); onDelete(n.id); }} aria-label="Delete notification" title="Delete">
-                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+                  <Icon name="cross" size={18} />
                 </button>
               </div>
             );
@@ -302,7 +296,7 @@ function NotificationPanel({ notifications, readIds, onRead, onReadAll, onDelete
   );
 }
 
-const SUGGESTION_ICONS = { place: "📍", university: "🏛️", program: "🎓" };
+const SUGGESTION_ICONS = { place: "location", university: "uni", program: "hat" };
 
 function SearchDropdown({ search, items, activeIndex, setActiveIndex, onPick, recentSearches, onClearRecent }) {
   const showRecent = search.trim().length === 0;
@@ -340,7 +334,7 @@ function SearchDropdown({ search, items, activeIndex, setActiveIndex, onPick, re
               onMouseEnter={() => setActiveIndex(i)}
               onMouseDown={e => { e.preventDefault(); onPick(item); }}
             >
-              <span className="search-dropdown-icon">{SUGGESTION_ICONS[item.type]}</span>
+              <span className="search-dropdown-icon"><Icon name={SUGGESTION_ICONS[item.type]} size={22} /></span>
               <span className="search-dropdown-text">
                 <span className="search-dropdown-main">
                   {highlight(item.label, search).map((part, j) => part.hit ? <strong key={j}>{part.text}</strong> : <span key={j}>{part.text}</span>)}
@@ -651,7 +645,7 @@ export default function Home({ onSelectUni, savedUniversities, onToggleSave, cur
     return (
       <div key={uni.id} className="uni-card-new" onClick={() => onSelectUni(uni)}>
         <UniImage src={uni.image} name={uni.name} className="uni-card-img" />
-        {match && <span className="uni-card-match" title={match.reasons.length ? `Fits your answers: ${match.reasons.join(", ")}` : "Fits your answers"}>✳ For you</span>}
+        {match && !onlyForYou && <span className="uni-card-match" title={match.reasons.length ? `Fits your answers: ${match.reasons.join(", ")}` : "Fits your answers"}><Icon name="for-you" size={20} />For you</span>}
         <div className="uni-card-glass">
           {/* the card photo again, heavily blurred: frosted glass that works in every browser */}
           {uni.image && <img src={uni.image} alt="" aria-hidden="true" className="card-glass-photo" />}
@@ -665,9 +659,7 @@ export default function Home({ onSelectUni, savedUniversities, onToggleSave, cur
             onClick={e => toggleSave(e, uni)}
             aria-label={isSaved ? "Remove from profile" : "Save to profile"}
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill={isSaved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2">
-              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-            </svg>
+            <Icon name={isSaved ? "save-fill" : "save"} size={30} />
           </button>
         </div>
       </div>
@@ -699,13 +691,10 @@ export default function Home({ onSelectUni, savedUniversities, onToggleSave, cur
                 onClick={() => setSearch("")}
                 aria-label="Clear search"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
+                <Icon name="cross" size={18} />
               </button>
             ) : (
-              <img src="/search-normal.svg" alt="" className="home-search-icon-svg" />
+              <Icon name="search" size={28} className="home-search-icon-svg" />
             )}
             {searchFocused && (
               <SearchDropdown
@@ -721,12 +710,12 @@ export default function Home({ onSelectUni, savedUniversities, onToggleSave, cur
           </div>
           <div className="home-icon-buttons">
             <button className="home-filter-btn" onClick={() => { setFilters(appliedFilters); setShowFilter(true); }} aria-label="Filters">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>
+              <Icon name="filters" size={28} />
               <span className="home-btn-label">Filters</span>
               {activeCount > 0 && <span className="home-filter-count">{activeCount}</span>}
             </button>
             <button className="home-icon-btn filter-trigger" onClick={() => setShowNotif(true)} aria-label="Notifications">
-              <img src="/notification.svg" alt="Notifications" />
+              <Icon name="notification" size={38} title="Notifications" />
               {unreadNotifCount > 0 && <span className="filter-badge">{unreadNotifCount}</span>}
             </button>
           </div>
@@ -752,7 +741,7 @@ export default function Home({ onSelectUni, savedUniversities, onToggleSave, cur
       <div className="home-panel">
       <div className="home-scroll" ref={scrollRef}>
         {loading && (
-          <div style={{ textAlign: "center", padding: "48px 0", fontFamily: "Nunito", color: "#8a7c70" }}>
+          <div style={{ textAlign: "center", padding: "48px 0", fontFamily: "Nunito", color: "#6d6058" }}>
             Loading universities...
           </div>
         )}
@@ -830,9 +819,7 @@ export default function Home({ onSelectUni, savedUniversities, onToggleSave, cur
 
       {toast && (
         <div className="save-toast">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
+          <Icon name="check" size={20} />
           {toast}
         </div>
       )}

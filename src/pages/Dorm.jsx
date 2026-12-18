@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import "../styles/campus.css";
 import "../styles/student-life.css";
+import Icon from "../components/Icon.jsx";
 
 // Housing for one school, collected by the Unexa agent from its official website (universities.housing):
 // whether the school has residences, the options with prices, how to apply, tips for private housing.
@@ -35,7 +36,7 @@ const DormMap = lazy(() => import("../components/DormMap"));
 const walkText = (o) => (o.walk_min === 0 ? "On campus" : o.walk_min != null ? `${o.walk_min} min walk to the school` : o.distance);
 
 function WalkIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8" /><path d="M10 21l2-6 3 3v3M9 12l2-4 4 2 2 3M11 8l-2 5" /></svg>;
+  return <Icon name="location" size={20} />;
 }
 
 export default function Dorm({ onBack, uni }) {
@@ -62,7 +63,7 @@ export default function Dorm({ onBack, uni }) {
       <header className="sl-page-header">
         <div className="sl-top-row">
           <button className="sl-back-icon-btn" onClick={onBack} aria-label="Go back">
-            <img src="/arrow-left.svg" alt="" className="sl-back-icon" />
+            <Icon name="chevron-left" size={24} className="sl-back-icon" />
           </button>
           <div className="sl-heading">
             <div className="sl-heading-title">Dorm</div>

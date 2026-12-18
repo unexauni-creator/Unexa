@@ -92,10 +92,10 @@
 .community-card-join-btn.joined { background: rgba(255,255,255,0.18); color: #fff; }
 .community-card-join-btn.joined:hover { background: rgba(255,255,255,0.28); }
 
-.community-empty { text-align: center; padding: 60px 20px; color: #9e8f86; display: flex; flex-direction: column; align-items: center; }
+.community-empty { text-align: center; padding: 60px 20px; color: #76685d; display: flex; flex-direction: column; align-items: center; }
 .community-empty-icon { font-size: 48px; margin-bottom: 16px; }
 .community-empty-title { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 16px; color: #4a3f38; margin-bottom: 6px; }
-.community-empty-desc { font-family: 'Nunito', sans-serif; font-size: 14px; color: #9e8f86; max-width: 360px; text-align: center; line-height: 1.6; }
+.community-empty-desc { font-family: 'Nunito', sans-serif; font-size: 14px; color: #76685d; max-width: 360px; text-align: center; line-height: 1.6; }
 
 @media (max-width: 768px) {
   .community-header { padding: 24px 20px; }
@@ -115,10 +115,10 @@
 
 /* ── group page ── */
 .community-card { cursor: pointer; }
-.cm-muted-center { text-align: center; padding: 48px 0; font-family: 'Nunito', sans-serif; color: #8a7c70; }
+.cm-muted-center { text-align: center; padding: 48px 0; font-family: 'Nunito', sans-serif; color: #6d6058; }
 .cm-error-box { padding: 12px 16px; margin: 12px 0; border-radius: 12px; background: rgba(214,96,72,0.12); color: #a3402e; font-family: 'Nunito', sans-serif; font-size: 14px; }
 .cm-group { font-family: 'Nunito', sans-serif; color: #1f1813; max-width: 860px; }
-.cm-back { font: inherit; font-size: 14px; font-weight: 600; color: #8a7c70; background: none; border: none; padding: 6px 8px; margin-left: -8px; border-radius: 8px; cursor: pointer; }
+.cm-back { font: inherit; font-size: 14px; font-weight: 600; color: #6d6058; background: none; border: none; padding: 6px 8px; margin-left: -8px; border-radius: 8px; cursor: pointer; }
 .cm-back:hover { background: rgba(43,31,24,0.05); color: #1f1813; }
 .cm-group-head { display: flex; align-items: center; gap: 16px; margin: 12px 0 20px; }
 .cm-group-img { width: 72px; height: 72px; border-radius: 18px; object-fit: cover; flex-shrink: 0; box-shadow: 0 6px 16px rgba(43,31,24,0.12); }
@@ -137,7 +137,7 @@
 .cm-composer.compact { padding: 10px 12px; margin: 10px 0 0; border-radius: 14px; }
 .cm-composer-box { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .cm-composer textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; line-height: 1.5; color: #1f1813; background: transparent; border: none; outline: none; resize: none; padding: 6px 0; }
-.cm-composer textarea::placeholder { color: #a99c92; }
+.cm-composer textarea::placeholder { color: #76685d; }
 .cm-composer-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .cm-hint { font-size: 12px; color: #b7aba2; }
 .cm-error { font-size: 13px; color: #a3402e; }
@@ -152,10 +152,10 @@
 .cm-post-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .cm-post-name { font-size: 15px; font-weight: 700; }
 .cm-you { font-size: 11px; font-weight: 700; color: #634F44; background: rgba(172,136,118,0.18); padding: 1px 6px; border-radius: 5px; }
-.cm-post-time { font-size: 12px; color: #a99c92; }
+.cm-post-time { font-size: 12px; color: #76685d; }
 .cm-post-body { font-size: 15px; line-height: 1.55; margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.cm-post-actions { display: flex; gap: 4px; margin-top: 6px; font-size: 13px; color: #8a7c70; }
-.cm-post-actions button { font: inherit; font-size: 13px; font-weight: 600; color: #8a7c70; background: none; border: none; padding: 4px 8px; margin-left: -8px; border-radius: 8px; cursor: pointer; }
+.cm-post-actions { display: flex; gap: 4px; margin-top: 6px; font-size: 13px; color: #6d6058; }
+.cm-post-actions button { font: inherit; font-size: 13px; font-weight: 600; color: #6d6058; background: none; border: none; padding: 4px 8px; margin-left: -8px; border-radius: 8px; cursor: pointer; }
 .cm-post-actions button + button { margin-left: 0; }
 .cm-post-actions button:hover { background: rgba(43,31,24,0.05); color: #1f1813; }
 .cm-post-actions button.danger:hover { background: rgba(214,96,72,0.12); color: #a3402e; }
@@ -204,3 +204,6 @@
   .cm-hint { display: none; }
 }
 @media (max-width: 768px) { .cm-composer-foot { justify-content: flex-end; } }
+
+/* touch screens: tabs at least 44px tall, so they are easy to hit */
+@media (pointer: coarse) { .community-tab { min-height: 44px; } }

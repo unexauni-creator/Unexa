@@ -6,6 +6,7 @@ import TeachersSection from "../components/TeachersSection";
 import StudentLife from "./StudentLife";
 import Dorm from "./Dorm";
 import UniImage from "../components/UniImage.jsx";
+import Icon from "../components/Icon.jsx";
 
 const MAX_COMPARE = 4; // same limit as in App.jsx
 
@@ -53,11 +54,6 @@ function PhotoStack({ images, label, onClick }) {
 // The Program tab: what you will learn and when. The academic year as a timetable (semesters,
 // holidays, exam periods), the subjects period by period, then exams, internship and final project.
 // Degree, length, language and fees are on the Information tab, so they are not repeated here.
-const PG_ICONS = {
-  exam: <path d="M7 4h10v16H7zM10 8h4M10 12h4M10 16h2" />,
-  work: <><rect x="4" y="7" width="16" height="12" rx="2" /><path d="M9 7V5h6v2M4 12h16" /></>,
-  flag: <path d="M6 20V4M6 5h11l-2 4 2 4H6" />,
-};
 
 function YearTimetable({ calendar }) {
   const win = yearWindow(calendar);
@@ -105,7 +101,7 @@ function ProgramTab({ uni }) {
   const d = uni.programDetails;
   const cal = d?.calendar;
   const hasCal = cal && (cal.terms?.length || cal.breaks?.length || cal.exam_periods?.length);
-  const notes = [["Exams", d?.exams, "exam"], ["Internship", d?.internship, "work"], ["Final project", d?.final_project, "flag"]].filter(([, v]) => v);
+  const notes = [["Exams", d?.exams, "test"], ["Internship", d?.internship, "suitcase"], ["Final project", d?.final_project, "flag"]].filter(([, v]) => v);
   return (
     <div className="pg">
       {hasCal && (
@@ -151,7 +147,7 @@ function ProgramTab({ uni }) {
           <aside className="pg-card pg-notes">
             {notes.map(([label, text, icon]) => (
               <div key={label} className="pg-note">
-                <div className="pg-note-title"><svg className="pg-icon" viewBox="0 0 24 24" aria-hidden="true">{PG_ICONS[icon]}</svg>{label}</div>
+                <div className="pg-note-title"><Icon name={icon} size={22} className="pg-icon" />{label}</div>
                 <p>{text}</p>
               </div>
             ))}
@@ -172,14 +168,36 @@ function withFallback(own, fallback) {
 }
 
 
-// Один рядок інфо-блоку: підпис ліворуч, значення праворуч. Текст показується повністю,
-// а сітка лишається рівною при будь-якій довжині тексту.
-function InfoItem({ label, value }) {
+// One row of an info box: label on the left, value on the right. Rows the school doesn't state are
+// left out, so the boxes only hold facts. Numeric dates ("01.11. - 05.01.", "2027-01-05") are written
+// the same way as everywhere else in the app ("1 Nov – 5 Jan").
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const EMPTY = /^(not (in source|specified|stated|available|mentioned|provided)|n\/?a|unknown|none|-+)$/i;
+function readableDates(text) {
+  return String(text)
+    .replace(/\b(20\d\d)-(\d{2})-(\d{2})\b/g, (m, y, mo, d) => (+mo >= 1 && +mo <= 12 ? `${+d} ${MON[mo - 1]} ${y}` : m))
+    .replace(/\b(\d{1,2})\.(\d{1,2})\.(?:(20\d\d|\d{2})\b)?/g, (m, d, mo, y) => (+d >= 1 && +d <= 31 && +mo >= 1 && +mo <= 12 ? `${+d} ${MON[mo - 1]}${y ? ` ${y.length === 2 ? `20${y}` : y}` : ""}` : m))
+    .replace(/\s+-\s+/g, " – ");
+}
+const hasValue = (v) => (typeof v === "string" ? v.trim() && !EMPTY.test(v.trim()) : v != null && v !== false);
+function InfoItem({ label, value, dates }) {
+  if (!hasValue(value)) return null;
   const text = typeof value === "string" ? value.trim() : value;
   return (
-    <div className={`detail-info-item ${text ? "" : "is-empty"}`}>
+    <div className="detail-info-item">
       <div className="detail-info-label">{label}</div>
-      <div className="detail-info-value">{text || "Not specified"}</div>
+      <div className="detail-info-value">{dates ? readableDates(text) : text}</div>
+    </div>
+  );
+}
+// a box is shown only when at least one of its rows has a value
+function InfoBox({ title, rows }) {
+  const shown = rows.filter(([, v]) => hasValue(v));
+  if (!shown.length) return null;
+  return (
+    <div className="detail-info-box">
+      <div className="detail-section-title">{title}</div>
+      <div className="detail-info-grid">{shown.map(([label, value, dates]) => <InfoItem key={label} label={label} value={value} dates={dates} />)}</div>
     </div>
   );
 }
@@ -254,7 +272,7 @@ export default function UniversityDetail({
         {!viewingTeachers && !viewingStudentLife && !viewingDorm && (
           <>
             <button className="detail-back-btn" onClick={onBack} aria-label="Back">
-              <img src="/arrow-left.svg" alt="" className="detail-back-icon" />
+              <Icon name="chevron-left" size={24} className="detail-back-icon" />
             </button>
             <div className="detail-tabs">
               <button
@@ -298,8 +316,8 @@ export default function UniversityDetail({
             <>
               <div className="detail-hero">
                 <div className="detail-hero-left">
-                  <div className="detail-name">{uni.name}</div>
-                  {uni.desc && <div className="detail-university">{uni.desc}</div>}
+                  <div className="detail-name">{uni.program || uni.name}</div>
+                  <div className="detail-university">{[uni.program ? uni.name : null, uni.desc].filter(Boolean).join(" · ")}</div>
                   <p className="detail-desc">{uni.description || "No description available yet."}</p>
                   <div className="detail-btn-group">
                     <button
@@ -314,7 +332,7 @@ export default function UniversityDetail({
                   </div>
                   {uni.verifiedAt && (
                     <p className="detail-verified">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                      <Icon name="check" size={18} />
                       Checked on the official website · {new Date(uni.verifiedAt).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}
                     </p>
                   )}
@@ -332,62 +350,19 @@ export default function UniversityDetail({
                       onClick={handleToggleSave}
                       aria-label={isSaved ? "Remove from profile" : "Save to profile"}
                     >
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill={isSaved ? "currentColor" : "none"}
-                        stroke="currentColor"
-                        strokeWidth="2"
-                      >
-                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-                      </svg>
+                      <Icon name={isSaved ? "save-fill" : "save"} size={28} />
                     </button>
                 </div>
               </div>
 
               <div className="detail-details-row">
-                <div className="detail-info-box">
-                  <div className="detail-section-title">Required documents</div>
-                  <div className="detail-info-grid">
-                    <InfoItem label="Language" value={uni.documents?.language} />
-                    <InfoItem label="Diploma" value={uni.documents?.diploma} />
-                    <InfoItem label="Visa" value={uni.documents?.visa} />
-                    <InfoItem label="Bank statement" value={uni.documents?.bankStatement} />
-                  </div>
-                </div>
-
-                <div className="detail-info-box">
-                  <div className="detail-section-title">Academic info</div>
-                  <div className="detail-info-grid">
-                    <InfoItem label="Duration" value={uni.duration} />
-                    <InfoItem label="Tuition Fee" value={uni.tuition} />
-                    <InfoItem label="Intake" value={uni.intake} />
-                    <InfoItem label="Application Deadline" value={uni.applicationDeadline} />
-                  </div>
-                </div>
+                <InfoBox title="Required documents" rows={[["Language", uni.documents?.language], ["Diploma", uni.documents?.diploma], ["Visa", uni.documents?.visa], ["Bank statement", uni.documents?.bankStatement]]} />
+                <InfoBox title="Academic info" rows={[["Duration", uni.duration], ["Tuition fee", uni.tuition], ["Intake", uni.intake, true], ["Application deadline", uni.applicationDeadline, true]]} />
               </div>
 
               <div className="detail-details-row">
-                <div className="detail-info-box">
-                  <div className="detail-section-title">Candidate requirements</div>
-                  <div className="detail-info-grid">
-                    <InfoItem label="Submission period" value={uni.submissionPeriod} />
-                    <InfoItem label="Min. language level" value={uni.minLanguageLevel} />
-                    <InfoItem label="Min. CGPA" value={uni.minCGPA} />
-                    <InfoItem label="Application Fee" value={uni.applicationFee} />
-                  </div>
-                </div>
-
-                <div className="detail-info-box">
-                  <div className="detail-section-title">Study details</div>
-                  <div className="detail-info-grid">
-                    <InfoItem label="Language" value={uni.language} />
-                    <InfoItem label="Study Mode" value={uni.studyMode} />
-                    <InfoItem label="Class Size" value={uni.classSize} />
-                    <InfoItem label="Campus Facilities" value={uni.campusFacilities} />
-                  </div>
-                </div>
+                <InfoBox title="Candidate requirements" rows={[["Submission period", uni.submissionPeriod, true], ["Min. language level", uni.minLanguageLevel], ["Min. CGPA", uni.minCGPA], ["Application fee", uni.applicationFee]]} />
+                <InfoBox title="Study details" rows={[["Language", uni.language], ["Study mode", uni.studyMode], ["Class size", uni.classSize], ["Campus facilities", uni.campusFacilities]]} />
               </div>
 
               <div className="detail-section-heading">Teachers & social life</div>

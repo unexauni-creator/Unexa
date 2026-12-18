@@ -79,3 +79,12 @@
   .scholarship-header { flex-direction: column; align-items: stretch; }
   .scholarship-row { flex-wrap: wrap; }
 }
+
+/* calmer list: line icons in a neutral tile, light buttons, the list uses the full width */
+.scholarship-layout { display: block; }
+.scholarship-list { max-width: 900px; }
+.scholarship-row-icon { display: flex; align-items: center; justify-content: center; background: rgba(246,243,240,0.95); color: #6d6058; }
+.scholarship-row-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.scholarship-row-btn { background: #fff; color: #2b1f18; border: 1px solid rgba(43,31,24,0.12); box-shadow: none; min-height: 40px; }
+.scholarship-row-btn:hover { background: #f6f3f0; }
+.scholarship-row-detail { color: #6d6058; }

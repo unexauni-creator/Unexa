@@ -5,7 +5,8 @@ import UniImage from "../components/UniImage.jsx";
 import UniversityDetail from "./UniversityDetail.jsx";
 import { supabase } from "../lib/supabaseClient";
 import { mapSpecialty } from "../lib/mapSpecialty.js";
-import { CRITERIA, DEFAULT_WEIGHTS, rankPrograms } from "../lib/compareScore.js";
+import { CRITERIA, DEFAULT_WEIGHTS, rankPrograms, yearlyTuitionEur } from "../lib/compareScore.js";
+import Icon from "../components/Icon.jsx";
 
 // which "Best for you" criterion a table row shows, so its best value can be highlighted
 const ROW_CRITERION = { scholarshipsText: "scholarships", applicationDeadline: "deadline", duration: "duration", minLanguageLevel: "language", minCGPA: "grades", tuition: "cost" };
@@ -120,10 +121,7 @@ function ComparisonHistory({ items, canAdd, onRestore, onDelete }) {
                   disabled={!canAdd}
                   title={canAdd ? "Add back to the comparison" : "The comparison is full — remove one first"}
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <line x1="12" y1="5" x2="12" y2="19" />
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                  </svg>
+                  <Icon name="plus" size={20} />
                   <span className="dash-history-add-label">Add to compare</span>
                 </button>
                 <button
@@ -133,10 +131,7 @@ function ComparisonHistory({ items, canAdd, onRestore, onDelete }) {
                   aria-label={`Delete ${u.name} from history`}
                   title="Delete from history"
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <polyline points="3 6 5 6 21 6" />
-                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                  </svg>
+                  <Icon name="delete" size={22} />
                 </button>
               </div>
             </div>
@@ -174,7 +169,7 @@ function AddSearch({ compared, onAdd, maxCompare }) {
   return (
     <div className="dash-add" ref={box}>
       <div className={`dash-add-input${open ? " is-open" : ""}`}>
-        <img src="/search-normal.svg" alt="" />
+        <Icon name="search" size={26} className="dash-add-icon" />
         <input
           value={q}
           onChange={(e) => { setQ(e.target.value); setOpen(true); }}
@@ -208,7 +203,7 @@ function BestForYou({ ranking, weights, onOpen, onTest }) {
   return (
     <section className="dash-best">
       <div className="dash-best-main">
-        <div className="dash-best-kicker">🏆 Best for you</div>
+        <div className="dash-best-kicker"><Icon name="trophy" size={22} />Best for you</div>
         {top && ranking.used.length > 0 ? (
           <button type="button" className="dash-best-winner" onClick={() => onOpen(top.program)}>
             <UniImage src={top.program.image} name={top.program.name} className="dash-best-img" />
@@ -243,7 +238,7 @@ function BestForYou({ ranking, weights, onOpen, onTest }) {
           ))}
         </div>
         <button type="button" className="dash-test-btn" onClick={onTest}>
-          <span aria-hidden="true">✦</span> Take the 1-minute test
+          <Icon name="for-you" size={22} /> Take the 1-minute test
         </button>
         <p className="dash-best-note">Six quick questions about what matters most to you. The ranking above updates from your answers. Scores use only what schools publish; a missing field never counts for or against a programme.</p>
       </div>
@@ -430,7 +425,16 @@ export default function Dashboard({ comparedUniversities = [], onRemove, maxComp
               </div>
               {unis.map(u => (
                 <div key={u.id} className={`dash-table-cell${u[row.key] && bestIds?.includes(u.id) ? " is-best" : ""}`}>
-                  {u[row.key] || "—"}
+                  {row.key === "tuition" && u.tuition ? (() => {
+                    // one scale for every school: euros a year first, the school's own words below
+                    const eur = yearlyTuitionEur(u);
+                    return eur == null ? u.tuition : (
+                      <>
+                        <strong className="dash-eur">{eur === 0 ? "No tuition" : `≈ €${eur.toLocaleString("en-GB")} / year`}</strong>
+                        <span className="dash-orig">{u.tuition}</span>
+                      </>
+                    );
+                  })() : (u[row.key] || "—")}
                 </div>
               ))}
             </div>

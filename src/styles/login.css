@@ -73,7 +73,7 @@
 }
 
 .login-input::placeholder {
-  color: #9e8f86;
+  color: #76685d;
 }
 
 .login-input:focus {
@@ -127,7 +127,7 @@
   align-self: center;
   font-family: 'Nunito', sans-serif;
   font-size: 13px;
-  color: #9e8f86;
+  color: #76685d;
   text-decoration: none;
 }
 
