@@ -80,3 +80,8 @@
 @keyframes asIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (max-width: 768px) { .as-invite { right: 88px; bottom: 22px; max-width: 220px; } }
 @media (prefers-reduced-motion: reduce) { .as-invite { animation: none; } }
+/* quick answers inside the chat */
+.as-list > .as-stars { align-self: stretch; }
+.as-list > .as-chips { margin-top: -2px; }
+.as-list > .as-skip { margin-top: -4px; }
+.as-input textarea:disabled { background: #f3efeb; }

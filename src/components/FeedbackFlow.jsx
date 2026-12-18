@@ -37,7 +37,7 @@ export default function FeedbackFlow({ onDone }) {
     setSaving(true);
     setStep(STEPS.length);
     const { data: { user } } = await supabase.auth.getUser();
-    const text = [a.good && `Works well: ${a.good}`, a.bad && `Missing or confusing: ${a.bad}`, a.more && `Also: ${a.more}`].filter(Boolean).join("\n");
+    const text = [a.ratingNote && `First impression: ${a.ratingNote}`, a.good && `Works well: ${a.good}`, a.bad && `Missing or confusing: ${a.bad}`, a.more && `Also: ${a.more}`].filter(Boolean).join("\n");
     const { error } = await supabase.from("feedback").insert({
       user_id: user?.id ?? null,
       source: "feedback-form",
@@ -52,11 +52,25 @@ export default function FeedbackFlow({ onDone }) {
     if (!error) onDone?.();
   }
 
+  function send() {
+    const text = draft.trim();
+    if (!text || !current) return;
+    if (current.id === "rating") {
+      const n = Number(text);
+      if (n >= 1 && n <= 5 && Number.isInteger(n)) return answer("rating", n);
+      setAnswers((a) => ({ ...a, ratingNote: text }));
+      setDraft("");
+      return setStep(step + 1);
+    }
+    answer(current.id, text);
+  }
+
   function restart() { setStep(0); setAnswers({}); setStatus(null); setDraft(""); }
 
   const current = STEPS[step];
   const shown = (s, i) => {
     const a = answers[s.id];
+    if (s.id === "rating" && a == null && answers.ratingNote) return answers.ratingNote;
     if (a == null) return null;
     if (s.id === "rating") return `${"★".repeat(a)}${"☆".repeat(5 - a)}`;
     return a === "" ? "Skipped" : a;
@@ -71,6 +85,25 @@ export default function FeedbackFlow({ onDone }) {
             {shown(s, i) != null && <div className="as-msg is-user"><div className="as-bubble">{shown(s, i)}</div></div>}
           </div>
         ))}
+        {/* the quick answers sit right under the question, in the chat */}
+        {current && !status && current.id === "rating" && (
+          <div className="as-stars" role="radiogroup" aria-label="Rate Unexa from 1 to 5">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <button key={n} type="button" role="radio" aria-checked={false} aria-label={`${n} of 5`} onClick={() => answer("rating", n)}>
+                <Icon name="star" size={30} />
+                <span>{["Bad", "Meh", "OK", "Good", "Love it"][n - 1]}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        {current && !status && current.id === "use" && (
+          <div className="as-chips">
+            {USES.map((u) => <button key={u} type="button" onClick={() => answer("use", u)}>{u}</button>)}
+          </div>
+        )}
+        {current && !status && (current.id === "good" || current.id === "more") && (
+          <button type="button" className="as-skip" onClick={() => answer(current.id, "")}>Skip this question</button>
+        )}
         {status === "saved" && (
           <div className="as-msg is-assistant">
             <div className="as-bubble">Thank you! Every answer goes straight to the Unexa team. If you think of something else later, I'm always here in the corner.</div>
@@ -86,39 +119,19 @@ export default function FeedbackFlow({ onDone }) {
         {saving && <div className="as-msg is-assistant"><div className="as-bubble as-typing"><i /><i /><i /></div></div>}
       </div>
 
-      {current && !status && (
-        <div className="as-input as-input-col">
-          {current.id === "rating" && (
-            <div className="as-stars" role="radiogroup" aria-label="Rate Unexa from 1 to 5">
-              {[1, 2, 3, 4, 5].map((n) => (
-                <button key={n} type="button" role="radio" aria-checked={false} aria-label={`${n} of 5`} onClick={() => answer("rating", n)}>
-                  <Icon name="star" size={34} />
-                  <span>{["Bad", "Meh", "OK", "Good", "Love it"][n - 1]}</span>
-                </button>
-              ))}
-            </div>
-          )}
-          {current.id === "use" && (
-            <div className="as-chips">
-              {USES.map((u) => <button key={u} type="button" onClick={() => answer("use", u)}>{u}</button>)}
-            </div>
-          )}
-          {current.id !== "rating" && (
-            <form className="as-input-row" onSubmit={(e) => { e.preventDefault(); if (draft.trim()) answer(current.id, draft.trim()); }}>
-              <textarea
-                ref={inputRef}
-                rows={2}
-                value={draft}
-                placeholder={current.id === "use" ? "Or write your own…" : current.placeholder}
-                onChange={(e) => setDraft(e.target.value)}
-                onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (draft.trim()) answer(current.id, draft.trim()); } }}
-              />
-              <button type="submit" className="as-send" disabled={!draft.trim()} aria-label="Send"><Icon name="apply" size={26} /></button>
-            </form>
-          )}
-          {(current.id === "good" || current.id === "more") && <button type="button" className="as-skip" onClick={() => answer(current.id, "")}>Skip</button>}
-        </div>
-      )}
+      {/* the chat box always stays at the bottom: students can answer in their own words at any step */}
+      <form className="as-input" onSubmit={(e) => { e.preventDefault(); send(); }}>
+        <textarea
+          ref={inputRef}
+          rows={1}
+          value={draft}
+          disabled={!current || Boolean(status) || saving}
+          placeholder={!current ? "Thanks for your feedback!" : current.id === "rating" ? "Or tell us in your own words…" : current.id === "use" ? "Or write your own…" : current.placeholder}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
+        />
+        <button type="submit" className="as-send" disabled={!draft.trim() || !current || Boolean(status)} aria-label="Send"><Icon name="apply" size={26} /></button>
+      </form>
     </>
   );
 }
