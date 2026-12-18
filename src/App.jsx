@@ -68,13 +68,6 @@ const MAX_COMPARE = 4;
 
 export default function App() {
   const [selectedUni, setSelectedUni] = useState(null);
-  // team members (table public.admins) also see the Feedback page
-  const [isAdmin, setIsAdmin] = useState(false);
-  useEffect(() => {
-    if (!authUser?.id) { setIsAdmin(false); return; }
-    supabase.from("admins").select("user_id").eq("user_id", authUser.id).maybeSingle()
-      .then(({ data }) => setIsAdmin(Boolean(data)), () => setIsAdmin(false));
-  }, [authUser?.id]);
   // a school page starts at its top (on phones the whole .main scrolls, and Home left it scrolled down)
   useEffect(() => { if (selectedUni) document.querySelector(".main")?.scrollTo(0, 0); }, [selectedUni]);
   const location = useLocation();
@@ -88,6 +81,13 @@ export default function App() {
       return null;
     }
   });
+  // team members (table public.admins) also see the Feedback page
+  const [isAdmin, setIsAdmin] = useState(false);
+  useEffect(() => {
+    if (!authUser?.id) { setIsAdmin(false); return; }
+    supabase.from("admins").select("user_id").eq("user_id", authUser.id).maybeSingle()
+      .then(({ data }) => setIsAdmin(Boolean(data)), () => setIsAdmin(false));
+  }, [authUser?.id]);
 
   // The app remembers who is logged in (authUser) for a fast first paint, but the real login is
   // the Supabase session. Keep the two in step: when the session is gone (expired, logged out in
