@@ -9,7 +9,9 @@ const navItems = [
   { path: "/app/community", label: "Community", icon: "community" },
 ];
 
-export default function Sidebar({ avatarUrl, userInitials = "U", userName = "" }) {
+export default function Sidebar({ avatarUrl, userInitials = "U", userName = "", isAdmin = false }) {
+  // the team also sees what students said about Unexa
+  const items = isAdmin ? [...navItems, { path: "/app/feedback", label: "Feedback", icon: "star" }] : navItems;
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -17,7 +19,7 @@ export default function Sidebar({ avatarUrl, userInitials = "U", userName = "" }
       <aside className="sidebar">
         <div className="logo">Unexa</div>
         <nav className="nav-group">
-          {navItems.map(item => (
+          {items.map(item => (
             <NavLink
               key={item.path}
               to={item.path}
@@ -47,7 +49,7 @@ export default function Sidebar({ avatarUrl, userInitials = "U", userName = "" }
 
       {menuOpen && (
         <div className="mobile-menu">
-          {navItems.map(item => (
+          {items.map(item => (
             <NavLink
               key={item.path}
               to={item.path}

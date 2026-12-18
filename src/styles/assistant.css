@@ -1,0 +1,57 @@
+/* The Unexa assistant: mascot button in the corner, chat panel on the right (same drawer as Filters) */
+.as-fab { position: fixed; right: 24px; bottom: 24px; z-index: 140; width: 76px; height: 76px; padding: 0; border: 1px solid rgba(255,255,255,0.9); border-radius: 26px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.55) 100%); box-shadow: 0 12px 30px rgba(43,31,24,0.16);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); transition: transform 0.2s ease, opacity 0.2s; }
+.as-fab:hover { transform: translateY(-2px); }
+.as-fab:focus-visible { outline: 3px solid rgba(43,31,24,0.35); outline-offset: 3px; }
+.as-fab.is-hidden { opacity: 0; pointer-events: none; }
+
+.as-panel { width: 420px; font-family: 'Nunito', sans-serif; color: #1f1813; background: #faf8f6; }
+.as-head { display: flex; align-items: center; gap: 10px; padding: 16px 18px 12px; border-bottom: 1px solid rgba(43,31,24,0.07); flex-shrink: 0; }
+.as-head-text { flex: 1; min-width: 0; }
+.as-title { font-size: 17px; font-weight: 800; }
+.as-sub { font-size: 12.5px; color: #6d6058; }
+.as-head-actions { display: flex; align-items: center; gap: 6px; }
+.as-link { border: none; background: none; font: inherit; font-size: 13px; font-weight: 700; color: #4a3f38; cursor: pointer; padding: 8px 6px; }
+.as-link:hover { text-decoration: underline; }
+
+.as-list { flex: 1; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; scrollbar-width: thin; }
+.as-empty p { margin: 4px 0 12px; font-size: 15px; line-height: 1.55; color: #3a2f28; }
+.as-starters { display: flex; flex-direction: column; gap: 8px; }
+.as-starters button { text-align: left; font: inherit; font-size: 14px; font-weight: 600; color: #2b1f18; background: #fff; border: 1px solid rgba(43,31,24,0.1); border-radius: 14px; padding: 10px 14px; cursor: pointer; transition: background 0.15s; }
+.as-starters button:hover { background: #f3efeb; }
+
+.as-msg { display: flex; flex-direction: column; gap: 8px; max-width: 92%; }
+.as-msg.is-user { align-self: flex-end; align-items: flex-end; }
+.as-msg.is-assistant { align-self: flex-start; }
+.as-bubble { white-space: pre-wrap; font-size: 14.5px; line-height: 1.55; padding: 10px 14px; border-radius: 16px; }
+.as-msg.is-user .as-bubble { background: #2b1f18; color: #fff; border-bottom-right-radius: 6px; }
+.as-msg.is-assistant .as-bubble { background: #fff; border: 1px solid rgba(43,31,24,0.08); border-bottom-left-radius: 6px; }
+.as-msg.is-error .as-bubble { color: #8a3a2a; }
+
+.as-cards { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.as-card { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font: inherit; padding: 8px; border-radius: 14px; border: 1px solid rgba(43,31,24,0.08); background: #fff; cursor: pointer; color: #1f1813; transition: background 0.15s; }
+.as-card:hover { background: #f6f3f0; }
+.as-card-img { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex-shrink: 0; font-size: 12px; }
+.as-card span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.as-card b { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.as-card small { font-size: 12.5px; color: #6d6058; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.as-typing { display: inline-flex; gap: 4px; padding: 14px 16px; }
+.as-typing i { width: 7px; height: 7px; border-radius: 50%; background: #b8aca2; animation: asDot 1.2s infinite ease-in-out; }
+.as-typing i:nth-child(2) { animation-delay: 0.15s; }
+.as-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes asDot { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+.as-input { display: flex; align-items: flex-end; gap: 8px; padding: 12px 14px 16px; border-top: 1px solid rgba(43,31,24,0.07); flex-shrink: 0; }
+.as-input textarea { flex: 1; resize: none; max-height: 120px; font: inherit; font-size: 14.5px; line-height: 1.45; color: #1f1813; padding: 11px 14px; border-radius: 16px; border: 1px solid rgba(43,31,24,0.12); background: #fff; outline: none; }
+.as-input textarea:focus { border-color: rgba(43,31,24,0.35); }
+.as-send { width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: none; border-radius: 14px; background: #2b1f18; color: #fff; cursor: pointer; }
+.as-send:disabled { opacity: 0.35; cursor: default; }
+
+@media (max-width: 768px) {
+  .as-fab { right: 14px; bottom: 14px; width: 64px; height: 64px; border-radius: 22px; }
+  .as-panel { width: 100vw; }
+}
+@media (prefers-reduced-motion: reduce) { .as-typing i { animation: none; } }

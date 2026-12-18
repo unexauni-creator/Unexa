@@ -3,6 +3,7 @@
 // product as it really looks. Shown at 1440×900 inside an iframe and scaled down; nothing is saved.
 import { useState } from "react";
 import Home from "./Home";
+import Assistant from "../components/Assistant.jsx";
 import Dashboard from "./Dashboard";
 import CareerRoadmap from "./CareerRoadmap";
 import UniversityDetail from "./UniversityDetail";
@@ -108,6 +109,7 @@ export function DevHomeFlow() {
     <div className="app">
       <main className="main">
         {uni && <UniversityDetail uni={uni} onBack={() => setUni(null)} savedUniversities={[]} onToggleSave={noop} comparedUniversities={[]} onAddToCompare={noop} />}
+        <Assistant onOpenProgramme={setUni} />
         <div className="main-view" style={uni ? { display: "none" } : undefined}>
           <Home active={!uni} onSelectUni={setUni} savedUniversities={[]} onToggleSave={noop} currentUser={{ name: "Lina" }} demoProfile={{ study_fields: ["Graphic Design", "Illustration"], countries: ["Italy", "Germany"], study_level: "Bachelor" }} />
         </div>

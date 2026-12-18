@@ -24,6 +24,8 @@ const CareerRoadmap = lazy(() => import("./pages/CareerRoadmap"));
 const Community = lazy(() => import("./pages/Community"));
 const UniversityDetail = lazy(() => import("./pages/UniversityDetail"));
 const Profile = lazy(() => import("./pages/Profile"));
+const Assistant = lazy(() => import("./components/Assistant.jsx"));
+const Feedback = lazy(() => import("./pages/Feedback"));
 const Onboarding = lazy(() => import("./pages/Onboarding"));
 const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
 const ResetPassword = lazy(() => import("./pages/ResetPassword"));
@@ -66,6 +68,13 @@ const MAX_COMPARE = 4;
 
 export default function App() {
   const [selectedUni, setSelectedUni] = useState(null);
+  // team members (table public.admins) also see the Feedback page
+  const [isAdmin, setIsAdmin] = useState(false);
+  useEffect(() => {
+    if (!authUser?.id) { setIsAdmin(false); return; }
+    supabase.from("admins").select("user_id").eq("user_id", authUser.id).maybeSingle()
+      .then(({ data }) => setIsAdmin(Boolean(data)), () => setIsAdmin(false));
+  }, [authUser?.id]);
   // a school page starts at its top (on phones the whole .main scrolls, and Home left it scrolled down)
   useEffect(() => { if (selectedUni) document.querySelector(".main")?.scrollTo(0, 0); }, [selectedUni]);
   const location = useLocation();
@@ -413,7 +422,9 @@ export default function App() {
         element={
           authUser ? (
             <div className="app">
-              <Sidebar avatarUrl={avatarUrl} userInitials={userInitials} userName={authUser.name} />
+              <Sidebar avatarUrl={avatarUrl} userInitials={userInitials} userName={authUser.name} isAdmin={isAdmin} />
+              {/* the mascot in the corner: the Unexa assistant */}
+              <Suspense fallback={null}><Assistant onOpenProgramme={setSelectedUni} /></Suspense>
               <main className="main">
                 {/* a school opens over Home without unmounting it, so the list, tab, filters and scroll stay as they were */}
                 {selectedUni && (
@@ -469,6 +480,7 @@ export default function App() {
                         />
                       }
                     />
+                    {isAdmin && <Route path="feedback" element={<Feedback />} />}
                     <Route
                       path="profile"
                       element={
