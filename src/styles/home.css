@@ -252,8 +252,6 @@
   .home-filter-btn .home-filter-count { position: absolute; top: -4px; right: -4px; }
 }
 
-/* a wider search on big screens: there is room, and longer queries stay readable */
-@media (min-width: 900px) { .home-search { width: min(520px, 46vw); } }
 .uni-card-match { display: inline-flex; align-items: center; gap: 3px; padding-left: 6px; }
 .search-dropdown-icon { display: inline-flex; color: #6d6058; }
 .home-icon-btn { padding: 0; }
